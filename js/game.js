@@ -631,20 +631,38 @@ class KarBahcesiGame {
     this.saveNow();
   }
 
-  showLowSnowWarning(kind = "snow") {
+  showWarning(title, sub) {
     sound.warn();
-    if (kind === "stone") {
-      this.dom.warningTitle.textContent = "Az taş";
-      this.dom.warningSub.textContent = "Taş kazmalısın";
-    } else {
-      this.dom.warningTitle.textContent = "Az kar";
-      this.dom.warningSub.textContent = "Kar küremelisin";
-    }
+    this.dom.warningTitle.textContent = title;
+    this.dom.warningSub.textContent = sub;
     this.dom.warningToast.classList.add("show");
     clearTimeout(this.warnTimer);
     this.warnTimer = setTimeout(() => {
       this.dom.warningToast.classList.remove("show");
     }, 2300);
+  }
+
+  showLowSnowWarning(kind = "snow") {
+    if (kind === "stone") {
+      this.showWarning("Az taş", "Taş kazmalısın");
+    } else {
+      this.showWarning("Az kar", "Kar küremelisin");
+    }
+  }
+
+  showStorageFullWarning(kind = "snow") {
+    if (this.fullWarnCd > 0) return;
+    this.fullWarnCd = 1.4;
+    const sub = kind === "stone" ? "Taş at veya taş kule yap" : "Kartopu at veya kardan adam yap";
+    this.showWarning("Depo dolu", sub);
+  }
+
+  checkLowMaterialWarning(kind = "snow") {
+    const val = kind === "stone" ? this.state.stones : this.state.snow;
+    if (val < 20) {
+      const sub = kind === "stone" ? "Taş kazmalısın" : "Kar küremelisin";
+      this.showWarning("Malzeme azalıyor", sub);
+    }
   }
 
   syncComboUI(visible = true, broken = false) {
@@ -894,7 +912,9 @@ class KarBahcesiGame {
       this.addClearMark(g.x, g.z, 0.72, "stone");
       this.spawnBurst(sx, sy, "#cbd5e1", 9, 140);
       this.spawnBurst(sx, sy, "#8b7355", 6, 110);
-      if (this.state.stones < MAX_STONES) {
+      if (this.state.stones >= MAX_STONES) {
+        this.showStorageFullWarning("stone");
+      } else {
         this.state.stones = Math.min(MAX_STONES, this.state.stones + 1);
       }
       this.addPointsH(POINTS.SHOVEL);
@@ -907,7 +927,9 @@ class KarBahcesiGame {
     this.spawnSnowBurst(sx, sy, 12, 140);
 
     // Every shovel scoop grants +1 snow (max 200) and +0.01 level points
-    if (this.state.snow < MAX_SNOW) {
+    if (this.state.snow >= MAX_SNOW) {
+      this.showStorageFullWarning("snow");
+    } else {
       this.state.snow = Math.min(MAX_SNOW, this.state.snow + 1);
     }
     this.addPointsH(POINTS.SHOVEL);
@@ -938,9 +960,11 @@ class KarBahcesiGame {
     if (isSummer) {
       this.state.stones = Math.max(0, this.state.stones - cost);
       sound.throwStone();
+      this.checkLowMaterialWarning("stone");
     } else {
       this.state.snow = Math.max(0, this.state.snow - cost);
       sound.throwBall();
+      this.checkLowMaterialWarning("snow");
     }
     this.syncHudUI();
 
@@ -996,6 +1020,7 @@ class KarBahcesiGame {
       this.spawnBurst(sx, sy, "#cbd5e1", 18, 175);
       this.spawnBurst(sx, sy, "#8b7355", 10, 145);
       this.addPointsH(POINTS.SNOWMAN_BUILD);
+      this.checkLowMaterialWarning("stone");
       return;
     }
 
@@ -1021,6 +1046,7 @@ class KarBahcesiGame {
     sound.buildSnowman();
     this.spawnSnowBurst(sx, sy, 22, 190);
     this.addPointsH(POINTS.SNOWMAN_BUILD);
+    this.checkLowMaterialWarning("snow");
     this.syncOrnamentBar();
   }
 
@@ -1035,7 +1061,9 @@ class KarBahcesiGame {
     this.addClearMark(g.x, g.z, 1.35, "snow");
     this.spawnSnowBurst(sx, sy, 5, 95);
     if (this.clearGroundSnowCd <= 0) {
-      if (this.state.snow < MAX_SNOW) {
+      if (this.state.snow >= MAX_SNOW) {
+        this.showStorageFullWarning("snow");
+      } else {
         this.state.snow = Math.min(MAX_SNOW, this.state.snow + 2);
         this.syncHudUI();
       }
@@ -1067,7 +1095,9 @@ class KarBahcesiGame {
       this.spawnBurst(sx, sy, "#fde047", 10, 165);
       this.spawnBurst(sx, sy, "#cbd5e1", 12, 160);
       this.spawnBurst(sx, sy, "#8b7355", 8, 125);
-      if (this.state.stones < MAX_STONES) {
+      if (this.state.stones >= MAX_STONES) {
+        this.showStorageFullWarning("stone");
+      } else {
         this.state.stones = Math.min(MAX_STONES, this.state.stones + 3);
       }
       this.addPointsH(POINTS.SHOVEL * 3);
@@ -1090,7 +1120,9 @@ class KarBahcesiGame {
       }
     }
     if (swept > 0 && this.clearAirSnowCd <= 0) {
-      if (this.state.snow < MAX_SNOW) {
+      if (this.state.snow >= MAX_SNOW) {
+        this.showStorageFullWarning("snow");
+      } else {
         this.state.snow = Math.min(MAX_SNOW, this.state.snow + 3);
         this.syncHudUI();
       }
@@ -1281,6 +1313,7 @@ class KarBahcesiGame {
       hitBird.fallX = gLand ? gLand.x : hitBird.x;
       hitBird.fallZ = gLand ? Math.max(0.24, Math.min(0.84, gLand.z)) : 0.45;
       this.registerBirdComboHit();
+      this.showInfo("Vurulan kuşları topla");
       return;
     }
 
@@ -1494,6 +1527,7 @@ class KarBahcesiGame {
     this.clearGroundSnowCd = Math.max(0, this.clearGroundSnowCd - dt);
     this.clearAirSnowCd = Math.max(0, this.clearAirSnowCd - dt);
     this.deerDustCd = Math.max(0, this.deerDustCd - dt);
+    this.fullWarnCd = Math.max(0, (this.fullWarnCd || 0) - dt);
 
     // 15-second combo countdown timer
     if (this.birdCombo > 0) {

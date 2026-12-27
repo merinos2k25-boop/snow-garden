@@ -156,11 +156,14 @@ export function getCameraParams(width, height, camera) {
   const pitchNorm = (camera.pitch - 15) / 75; // 0 (low) .. 1 (high)
   const yawNorm = camera.yaw / 30;            // -1 .. 1
   const zoom = camera.zoom / 100;             // 0.78 .. 1.35
+  const isPortrait = width < height;
 
   const horizonY = height * (0.29 + (1 - pitchNorm) * 0.20);
   const groundSpan = height * (0.62 + pitchNorm * 0.16);
-  const baseScale = Math.min(width / 1000, height / 620);
-  const worldSpanX = Math.max(width * 0.56, height * 0.78);
+  // Keep mobile portrait scene rich, bigger, and showing all framing pine trees!
+  const rawBaseScale = Math.min(width / 1000, height / 620);
+  const baseScale = Math.max(isPortrait ? 0.72 : 0.56, Math.min(1.38, rawBaseScale));
+  const worldSpanX = isPortrait ? width * 0.84 : Math.max(width * 0.56, height * 0.78);
   const verticalUnit = height * (0.48 + (1 - pitchNorm) * 0.08);
 
   return {
@@ -173,7 +176,7 @@ export function getCameraParams(width, height, camera) {
     groundSpan,
     worldSpanX,
     verticalUnit,
-    baseScale: Math.max(0.56, Math.min(1.38, baseScale)),
+    baseScale,
   };
 }
 

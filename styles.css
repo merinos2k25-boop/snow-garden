@@ -99,15 +99,15 @@ body {
 .level-panel {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 7px 13px 7px 9px;
-  min-width: 136px;
+  gap: 12px;
+  padding: 10px 16px 10px 12px;
+  min-width: 168px;
 }
 
 .level-star-wrap {
-  width: 34px;
-  height: 34px;
-  border-radius: 11px;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
   background: radial-gradient(circle at 35% 30%, rgba(255, 226, 110, 0.36), rgba(255, 160, 0, 0.14));
   border: 1px solid rgba(255, 214, 102, 0.45);
   display: grid;
@@ -117,39 +117,39 @@ body {
 }
 
 .icon-star {
-  width: 22px;
-  height: 22px;
+  width: 27px;
+  height: 27px;
   filter: drop-shadow(0 2px 4px rgba(255, 145, 0, 0.45));
 }
 
 .level-info {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  min-width: 82px;
+  gap: 3px;
+  min-width: 102px;
 }
 
 .hud-username {
-  font-size: 10.5px;
+  font-size: 12.5px;
   font-weight: 700;
   color: #d8f1ff;
-  line-height: 1.05;
-  max-width: 112px;
+  line-height: 1.08;
+  max-width: 136px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  opacity: 0.92;
+  opacity: 0.95;
 }
 
 .level-row {
   display: flex;
   align-items: baseline;
-  gap: 5px;
+  gap: 6px;
   line-height: 1;
 }
 
 .level-label {
-  font-size: 11px;
+  font-size: 12.5px;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -157,7 +157,7 @@ body {
 }
 
 .level-value {
-  font-size: 18px;
+  font-size: 23px;
   font-weight: 800;
   color: #fff;
   font-variant-numeric: tabular-nums;
@@ -165,7 +165,7 @@ body {
 
 .level-bar {
   width: 100%;
-  height: 6px;
+  height: 8px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.15);
   overflow: hidden;
@@ -181,7 +181,7 @@ body {
 }
 
 .level-points {
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
   line-height: 1;
@@ -205,8 +205,8 @@ body {
 .season-toggle {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
+  gap: 7px;
+  padding: 7px 13px;
   border: 1px solid var(--glass-border);
   border-radius: 999px;
   background: var(--glass-bg);
@@ -216,7 +216,7 @@ body {
   -webkit-backdrop-filter: blur(14px);
   cursor: pointer;
   font: inherit;
-  font-size: 12px;
+  font-size: 13.5px;
   font-weight: 700;
   transition: transform 0.16s ease, background 0.3s ease, border-color 0.3s ease;
 }
@@ -257,13 +257,13 @@ body.season-summer .season-pill {
 .snow-panel {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 7px 11px 7px 9px;
+  gap: 10px;
+  padding: 10px 14px 10px 11px;
 }
 
 .snow-badge-icon {
-  width: 26px;
-  height: 26px;
+  width: 31px;
+  height: 31px;
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -272,12 +272,12 @@ body.season-summer .season-pill {
 .snow-info {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  min-width: 62px;
+  gap: 4px;
+  min-width: 78px;
 }
 
 .snow-value {
-  font-size: 15px;
+  font-size: 18px;
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
@@ -287,14 +287,14 @@ body.season-summer .season-pill {
 }
 
 .snow-value small {
-  font-size: 11px;
+  font-size: 12.5px;
   color: var(--text-muted);
   margin-left: 1px;
 }
 
 .snow-bar {
   width: 100%;
-  height: 5px;
+  height: 7px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.16);
   overflow: hidden;
@@ -313,9 +313,9 @@ body.season-summer .snow-bar-fill {
 }
 
 .icon-btn {
-  width: 42px;
-  height: 42px;
-  border-radius: 14px;
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
   border: 1px solid var(--glass-border);
   background: var(--glass-bg);
   color: var(--text-main);
@@ -338,21 +338,21 @@ body.season-summer .snow-bar-fill {
 }
 
 .icon-btn svg {
-  width: 21px;
-  height: 21px;
+  width: 24px;
+  height: 24px;
 }
 
 /* ===== Warning Toast ("Az kar / Kar küremelisin") ===== */
 .warning-toast {
   position: absolute;
-  top: calc(78px + var(--safe-top));
+  top: calc(98px + var(--safe-top));
   left: 50%;
   transform: translate(-50%, -14px) scale(0.92);
   opacity: 0;
   pointer-events: none;
   z-index: 30;
   text-align: center;
-  padding: 10px 20px;
+  padding: 11px 22px;
   border-radius: 16px;
   background: rgba(48, 16, 22, 0.86);
   border: 1px solid rgba(255, 130, 130, 0.55);
@@ -368,14 +368,14 @@ body.season-summer .snow-bar-fill {
 }
 
 .warning-title {
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 800;
   color: #ffd5d5;
   line-height: 1.2;
 }
 
 .warning-sub {
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 600;
   color: #ffaaaa;
   margin-top: 2px;
@@ -385,15 +385,15 @@ body.season-summer .snow-bar-fill {
 /* Info Toast (bird too close etc.) */
 .info-toast {
   position: absolute;
-  top: calc(78px + var(--safe-top));
+  top: calc(98px + var(--safe-top));
   left: 50%;
   transform: translate(-50%, -10px);
   opacity: 0;
   pointer-events: none;
   z-index: 29;
-  padding: 7px 16px;
+  padding: 8px 18px;
   border-radius: 999px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   background: var(--glass-bg-strong);
   border: 1px solid var(--glass-border);
@@ -410,14 +410,14 @@ body.season-summer .snow-bar-fill {
   transform: translate(-50%, 0);
 }
 
-/* ===== Bird Hit Combo Bar (Deer spawns at 10/10) ===== */
+/* ===== Bird Hit Combo Bar (Deer spawns at 5/5) ===== */
 .combo-panel {
   position: absolute;
-  top: calc(74px + var(--safe-top));
+  top: calc(102px + var(--safe-top));
   left: calc(10px + var(--safe-left));
-  width: 158px;
-  padding: 7px 11px 8px;
-  border-radius: 14px;
+  width: 178px;
+  padding: 9px 13px 10px;
+  border-radius: 15px;
   background: var(--glass-bg-strong);
   border: 1px solid rgba(255, 206, 102, 0.45);
   box-shadow: 0 8px 24px rgba(2, 12, 24, 0.34), 0 0 18px rgba(255, 184, 51, 0.16);
@@ -1245,94 +1245,104 @@ body.season-summer .tool-btn.active {
 
   .level-panel {
     min-width: 0;
-    max-width: 48vw;
-    padding: 6px 9px 6px 7px;
-    gap: 7px;
-    border-radius: 14px;
+    max-width: 50vw;
+    padding: 8px 11px 8px 9px;
+    gap: 8px;
+    border-radius: 15px;
   }
 
   .level-star-wrap {
-    width: 28px;
-    height: 28px;
+    width: 34px;
+    height: 34px;
   }
 
   .icon-star {
-    width: 19px;
-    height: 19px;
+    width: 23px;
+    height: 23px;
   }
 
   .level-info {
-    min-width: 64px;
+    min-width: 78px;
+    gap: 2.5px;
   }
 
   .hud-username {
-    font-size: 9.5px;
-    max-width: 96px;
+    font-size: 11px;
+    max-width: 110px;
   }
 
   .level-value {
-    font-size: 15px;
+    font-size: 19px;
   }
 
   .level-label {
-    font-size: 9.5px;
+    font-size: 11px;
+  }
+
+  .level-bar {
+    height: 7px;
   }
 
   .level-points {
-    font-size: 9.5px;
-  }
-
-  .hud-right {
-    gap: 6px;
-  }
-
-  .hud-right-top {
-    gap: 5px;
-  }
-
-  .season-toggle {
-    padding: 4px 8px;
-    gap: 4px;
     font-size: 10.5px;
   }
 
+  .hud-right {
+    gap: 7px;
+  }
+
+  .hud-right-top {
+    gap: 6px;
+  }
+
+  .season-toggle {
+    padding: 6px 11px;
+    gap: 5px;
+    font-size: 12px;
+  }
+
   .season-icon {
-    width: 16px;
-    height: 16px;
+    width: 18px;
+    height: 18px;
   }
 
   .season-pill {
-    padding: 1px 6px;
-    font-size: 9.5px;
+    padding: 2px 7px;
+    font-size: 10.5px;
   }
 
   .snow-panel {
-    padding: 6px 8px 6px 6px;
-    gap: 5px;
-    border-radius: 14px;
+    padding: 8px 10px 8px 8px;
+    gap: 6px;
+    border-radius: 15px;
   }
 
   .snow-badge-icon {
-    width: 22px;
-    height: 22px;
+    width: 26px;
+    height: 26px;
   }
 
   .snow-info {
-    min-width: 46px;
+    min-width: 56px;
+    gap: 3px;
   }
 
   .snow-value {
-    font-size: 13px;
+    font-size: 16px;
   }
 
   .snow-value small {
-    font-size: 9.5px;
+    font-size: 10.5px;
+  }
+
+  .snow-bar {
+    height: 6px;
   }
 
   .icon-btn {
-    width: 38px;
-    height: 38px;
-    border-radius: 12px;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
   }
 
   .tool-dock {
@@ -1385,27 +1395,27 @@ body.season-summer .tool-btn.active {
   }
 
   .warning-toast {
-    top: calc(106px + var(--safe-top));
-    padding: 8px 16px;
+    top: calc(120px + var(--safe-top));
+    padding: 9px 18px;
   }
 
   .info-toast {
-    top: calc(106px + var(--safe-top));
+    top: calc(120px + var(--safe-top));
   }
 
   .combo-panel {
-    top: calc(90px + var(--safe-top));
+    top: calc(104px + var(--safe-top));
     left: calc(8px + var(--safe-left));
-    width: 136px;
-    padding: 5px 8px 6px;
+    width: 156px;
+    padding: 7px 10px 8px;
   }
 
   .combo-title {
-    font-size: 9px;
+    font-size: 10px;
   }
 
   .combo-count {
-    font-size: 10.5px;
+    font-size: 11.5px;
   }
 
   .tool-lock {
@@ -1416,11 +1426,11 @@ body.season-summer .tool-btn.active {
 
 @media (max-width: 380px) {
   .level-panel {
-    padding: 5px 7px 5px 6px;
-    gap: 5px;
+    padding: 6px 8px 6px 7px;
+    gap: 6px;
   }
   .snow-panel {
-    padding: 5px 6px;
+    padding: 6px 8px;
   }
   .tool-btn {
     width: 49px;
