@@ -1120,7 +1120,7 @@ class KarBahcesiGame {
     const sorted = [...this.state.snowmen].sort((a, b) => b.z - a.z);
     for (const sm of sorted) {
       const sp = project(sm.x, 0, sm.z, this.width, this.height, this.state.camera);
-      const s = sp.scale * 0.82;
+      const s = sp.scale * 1.12;
       if (Math.abs(sx - sp.x) < 58 * s && sy < sp.y + 10 * s && sy > sp.y - 190 * s) {
         return sm;
       }
@@ -1132,7 +1132,7 @@ class KarBahcesiGame {
     const sorted = [...(this.state.stoneTowers || [])].sort((a, b) => b.z - a.z);
     for (const tw of sorted) {
       const sp = project(tw.x, 0, tw.z, this.width, this.height, this.state.camera);
-      const s = sp.scale * 0.88;
+      const s = sp.scale * 1.22;
       if (Math.abs(sx - sp.x) < 56 * s && sy < sp.y + 10 * s && sy > sp.y - 185 * s) {
         return tw;
       }

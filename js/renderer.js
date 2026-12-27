@@ -1017,9 +1017,9 @@ export class GardenRenderer {
   }
 
   drawSnowman(ctx, width, height, camera, sm, time, seasonMix, hitFlash, wobble, isSelected = false) {
-    // Snowman is ALWAYS smaller than the house and NEVER shrinks on damage or summer melting!
+    // Larger snowman — still strictly shorter than the house and never shrinks on damage/melting!
     const p = project(sm.x, 0, sm.z, width, height, camera);
-    const s = p.scale * 0.82; // keeps snowman proportional & clearly shorter than house
+    const s = p.scale * 1.12;
     const hpRatio = Math.max(0, Math.min(1, sm.hp / (sm.maxHp || 100)));
     const damageTilt = (1 - hpRatio) * 0.14 * Math.sin(wobble * 0.5 + 1.2) + wobble;
 
@@ -1292,7 +1292,7 @@ export class GardenRenderer {
 
   drawStoneTower(ctx, width, height, camera, tw, seasonMix, hitFlash, wobble) {
     const p = project(tw.x, 0, tw.z, width, height, camera);
-    const s = p.scale * 0.88; // shorter than the house!
+    const s = p.scale * 1.22; // larger stone tower, still shorter than the house!
     const hpRatio = Math.max(0, Math.min(1, tw.hp / (tw.maxHp || 100)));
 
     ctx.save();

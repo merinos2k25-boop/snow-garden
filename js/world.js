@@ -25,7 +25,7 @@ export function createWorldEntities() {
   };
 
   // Larger evergreen pine trees framing the house — clearly smaller than the house,
-  // yet much larger than the birds.
+  // yet much larger than the birds (9 trees total; birds perch on all of them).
   const trees = [
     { id: 0, x: -0.98, z: 0.22, height: 0.78, width: 0.40, snowLoad: 1, shakeAngle: 0, shakeVel: 0, seed: 1.1 },
     { id: 1, x: -0.68, z: 0.12, height: 0.74, width: 0.38, snowLoad: 1, shakeAngle: 0, shakeVel: 0, seed: 2.3 },
@@ -33,6 +33,9 @@ export function createWorldEntities() {
     { id: 3, x: 0.98,  z: 0.26, height: 0.82, width: 0.41, snowLoad: 1, shakeAngle: 0, shakeVel: 0, seed: 5.2 },
     { id: 4, x: -0.84, z: 0.46, height: 0.66, width: 0.35, snowLoad: 1, shakeAngle: 0, shakeVel: 0, seed: 6.4 },
     { id: 5, x: 0.86,  z: 0.48, height: 0.62, width: 0.34, snowLoad: 1, shakeAngle: 0, shakeVel: 0, seed: 8.1 },
+    { id: 6, x: -1.26, z: 0.30, height: 0.72, width: 0.37, snowLoad: 1, shakeAngle: 0, shakeVel: 0, seed: 9.3 },
+    { id: 7, x: 1.24,  z: 0.28, height: 0.74, width: 0.38, snowLoad: 1, shakeAngle: 0, shakeVel: 0, seed: 10.7 },
+    { id: 8, x: 0.62,  z: 0.52, height: 0.55, width: 0.31, snowLoad: 1, shakeAngle: 0, shakeVel: 0, seed: 12.1 },
   ];
 
   // Exact parametric perch anchors tied directly to house roof & tree branch geometry!
