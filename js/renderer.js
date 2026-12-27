@@ -1562,8 +1562,8 @@ export class GardenRenderer {
   drawBird(ctx, width, height, camera, bird, time, showCloseRing, activeTool) {
     const sx = bird.screenX;
     const sy = bird.screenY;
-    // Keep birds naturally smaller than trees & house on both desktop and mobile
-    const s = Math.max(0.24, Math.min(0.62, bird.screenScale * 0.72 * bird.scale));
+    // Larger, more visible birds — still strictly smaller than every tree and the house
+    const s = Math.max(0.32, Math.min(0.76, bird.screenScale * 0.98 * bird.scale));
 
     ctx.save();
 

@@ -9,8 +9,8 @@ export const SNOWMAN_COST = 50;
 // Minimum allowed distance to shoot a bird (does not affect other targets).
 export const BIRD_MIN_SHOOT_DIST = 0.56;
 
-// Base fixed snowball / stone radius (standardın bir tık üstünde — no charging/growing).
-export const SNOWBALL_BASE_RADIUS = 17;
+// Base fixed snowball / stone radius (no charging/growing).
+export const SNOWBALL_BASE_RADIUS = 11;
 export const STONE_BASE_RADIUS = 15;
 
 export function createWorldEntities() {
@@ -24,15 +24,15 @@ export function createWorldEntities() {
     heightWorld: 0.43,
   };
 
-  // Evergreen pine trees framing the house — clearly smaller than the house,
+  // Larger evergreen pine trees framing the house — clearly smaller than the house,
   // yet much larger than the birds.
   const trees = [
-    { id: 0, x: -0.98, z: 0.22, height: 0.62, width: 0.34, snowLoad: 1, shakeAngle: 0, shakeVel: 0, seed: 1.1 },
-    { id: 1, x: -0.68, z: 0.12, height: 0.58, width: 0.32, snowLoad: 1, shakeAngle: 0, shakeVel: 0, seed: 2.3 },
-    { id: 2, x: 0.68,  z: 0.14, height: 0.60, width: 0.33, snowLoad: 1, shakeAngle: 0, shakeVel: 0, seed: 3.7 },
-    { id: 3, x: 0.98,  z: 0.26, height: 0.65, width: 0.35, snowLoad: 1, shakeAngle: 0, shakeVel: 0, seed: 5.2 },
-    { id: 4, x: -0.84, z: 0.46, height: 0.52, width: 0.29, snowLoad: 1, shakeAngle: 0, shakeVel: 0, seed: 6.4 },
-    { id: 5, x: 0.86,  z: 0.48, height: 0.49, width: 0.28, snowLoad: 1, shakeAngle: 0, shakeVel: 0, seed: 8.1 },
+    { id: 0, x: -0.98, z: 0.22, height: 0.78, width: 0.40, snowLoad: 1, shakeAngle: 0, shakeVel: 0, seed: 1.1 },
+    { id: 1, x: -0.68, z: 0.12, height: 0.74, width: 0.38, snowLoad: 1, shakeAngle: 0, shakeVel: 0, seed: 2.3 },
+    { id: 2, x: 0.68,  z: 0.14, height: 0.76, width: 0.39, snowLoad: 1, shakeAngle: 0, shakeVel: 0, seed: 3.7 },
+    { id: 3, x: 0.98,  z: 0.26, height: 0.82, width: 0.41, snowLoad: 1, shakeAngle: 0, shakeVel: 0, seed: 5.2 },
+    { id: 4, x: -0.84, z: 0.46, height: 0.66, width: 0.35, snowLoad: 1, shakeAngle: 0, shakeVel: 0, seed: 6.4 },
+    { id: 5, x: 0.86,  z: 0.48, height: 0.62, width: 0.34, snowLoad: 1, shakeAngle: 0, shakeVel: 0, seed: 8.1 },
   ];
 
   // Exact parametric perch anchors tied directly to house roof & tree branch geometry!
@@ -192,7 +192,7 @@ export function project(x, y, z, width, height, camera) {
 // Exact shared house geometry (used by BOTH renderer and roof bird perches!)
 export function getHouseMetrics(house, width, height, camera) {
   const p = project(house.x, 0, house.z, width, height, camera);
-  const s = p.scale * 1.92;
+  const s = p.scale * 2.08;
   return {
     p,
     s,
