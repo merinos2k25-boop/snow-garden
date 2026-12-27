@@ -14,23 +14,25 @@ export const SNOWBALL_BASE_RADIUS = 17;
 export const STONE_BASE_RADIUS = 15;
 
 export function createWorldEntities() {
-  // House positioned far/mid center-left, buried at base in snowdrifts, no path in front.
+  // House positioned far/mid center, buried at base in snowdrifts, no path in front.
+  // Clearly larger than all trees and snowmen.
   const house = {
-    x: -0.05,
+    x: -0.09,
     y: 0,
     z: 0.16,
     widthWorld: 0.56,
     heightWorld: 0.43,
   };
 
-  // Large evergreen pine trees framing the scene with varied depths.
+  // Evergreen pine trees framing the house — clearly smaller than the house,
+  // yet much larger than the birds.
   const trees = [
-    { id: 0, x: -0.96, z: 0.22, height: 0.86, width: 0.31, snowLoad: 1, shakeAngle: 0, shakeVel: 0, seed: 1.1 },
-    { id: 1, x: -0.58, z: 0.12, height: 0.72, width: 0.26, snowLoad: 1, shakeAngle: 0, shakeVel: 0, seed: 2.3 },
-    { id: 2, x: 0.52,  z: 0.14, height: 0.76, width: 0.27, snowLoad: 1, shakeAngle: 0, shakeVel: 0, seed: 3.7 },
-    { id: 3, x: 0.94,  z: 0.26, height: 0.92, width: 0.34, snowLoad: 1, shakeAngle: 0, shakeVel: 0, seed: 5.2 },
-    { id: 4, x: -0.82, z: 0.46, height: 0.79, width: 0.29, snowLoad: 1, shakeAngle: 0, shakeVel: 0, seed: 6.4 },
-    { id: 5, x: 0.84,  z: 0.48, height: 0.74, width: 0.27, snowLoad: 1, shakeAngle: 0, shakeVel: 0, seed: 8.1 },
+    { id: 0, x: -0.98, z: 0.22, height: 0.62, width: 0.34, snowLoad: 1, shakeAngle: 0, shakeVel: 0, seed: 1.1 },
+    { id: 1, x: -0.68, z: 0.12, height: 0.58, width: 0.32, snowLoad: 1, shakeAngle: 0, shakeVel: 0, seed: 2.3 },
+    { id: 2, x: 0.68,  z: 0.14, height: 0.60, width: 0.33, snowLoad: 1, shakeAngle: 0, shakeVel: 0, seed: 3.7 },
+    { id: 3, x: 0.98,  z: 0.26, height: 0.65, width: 0.35, snowLoad: 1, shakeAngle: 0, shakeVel: 0, seed: 5.2 },
+    { id: 4, x: -0.84, z: 0.46, height: 0.52, width: 0.29, snowLoad: 1, shakeAngle: 0, shakeVel: 0, seed: 6.4 },
+    { id: 5, x: 0.86,  z: 0.48, height: 0.49, width: 0.28, snowLoad: 1, shakeAngle: 0, shakeVel: 0, seed: 8.1 },
   ];
 
   // Exact parametric perch anchors tied directly to house roof & tree branch geometry!
@@ -190,7 +192,7 @@ export function project(x, y, z, width, height, camera) {
 // Exact shared house geometry (used by BOTH renderer and roof bird perches!)
 export function getHouseMetrics(house, width, height, camera) {
   const p = project(house.x, 0, house.z, width, height, camera);
-  const s = p.scale * 1.28;
+  const s = p.scale * 1.92;
   return {
     p,
     s,

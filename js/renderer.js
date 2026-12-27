@@ -116,7 +116,7 @@ export class GardenRenderer {
     // Chimney smoke slightly behind roof front
     drawList.push({
       z: world.house.z - 0.01,
-      draw: () => this.drawSmoke(ctx, width, height, camera, smoke, seasonMix),
+      draw: () => this.drawSmoke(ctx, width, height, camera, world.house, smoke, seasonMix),
     });
 
     // House (buried in snowdrifts at base, NO path in front!)
@@ -768,14 +768,21 @@ export class GardenRenderer {
     ctx.restore();
   }
 
-  drawSmoke(ctx, width, height, camera, smoke, seasonMix) {
+  drawSmoke(ctx, width, height, camera, house, smoke, seasonMix) {
+    const m = getHouseMetrics(house, width, height, camera);
+    const chX = m.bx + m.hw * 0.58;
+    const chTopY = m.by - m.wallH - m.roofH * 0.92 - 14 * m.s;
     for (const puff of smoke) {
-      const p = project(puff.x, puff.y, puff.z, width, height, camera);
-      const r = puff.radius * p.scale;
+      // Map puff drift relative to the exact chimney cap
+      const dx = (puff.x - (house.x + 0.145)) * 420 * m.s;
+      const dy = (puff.y - 0.455) * 420 * m.s;
+      const px = chX + dx;
+      const py = chTopY - dy;
+      const r = puff.radius * m.p.scale * 1.2;
       const alpha = puff.alpha * lerp(0.55, 0.2, seasonMix);
       ctx.fillStyle = `rgba(232, 240, 248, ${alpha.toFixed(3)})`;
       ctx.beginPath();
-      ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+      ctx.arc(px, py, r, 0, Math.PI * 2);
       ctx.fill();
     }
   }
@@ -1555,7 +1562,8 @@ export class GardenRenderer {
   drawBird(ctx, width, height, camera, bird, time, showCloseRing, activeTool) {
     const sx = bird.screenX;
     const sy = bird.screenY;
-    const s = Math.max(0.45, bird.screenScale * 0.82 * bird.scale); // clearly smaller than the trees!
+    // Keep birds naturally smaller than trees & house on both desktop and mobile
+    const s = Math.max(0.24, Math.min(0.62, bird.screenScale * 0.72 * bird.scale));
 
     ctx.save();
 
