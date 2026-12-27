@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f2537" />
+  <title>Kar Bahçesi</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="season-winter">
+  <div id="app">
+    <canvas id="game-canvas" aria-label="Kar Bahçesi oyun alanı"></canvas>
+    <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+    <!-- Top HUD -->
+    <header class="hud-top">
+      <!-- Dedicated Level Panel with Star Icon -->
+      <section class="panel level-panel" id="level-panel" aria-label="Level bilgisi">
+        <div class="level-star-wrap" aria-hidden="true">
+          <svg class="icon-star" viewBox="0 0 24 24" fill="none">
+            <defs>
+              <linearGradient id="starGrad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffe875" />
+                <stop offset="55%" stop-color="#ffb800" />
+                <stop offset="100%" stop-color="#ff8a00" />
+              </linearGradient>
+            </defs>
+            <path d="M12 2.2l2.92 5.91 6.53.95-4.73 4.6 1.12 6.5L12 17.09l-5.84 3.07 1.12-6.5-4.73-4.6 6.53-.95L12 2.2z" fill="url(#starGrad)" stroke="#fff4bf" stroke-width="0.9" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="level-info">
+          <span class="hud-username" id="hud-username">Misafir</span>
+          <div class="level-row">
+            <span class="level-label">Level</span>
+            <strong class="level-value" id="level-value">1</strong>
+          </div>
+          <div class="level-bar" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+            <div class="level-bar-fill" id="level-bar-fill"></div>
+          </div>
+          <span class="level-points" id="level-points">0,00 / 10</span>
+        </div>
+      </section>
+
+      <!-- Right Controls: Snow/Stone Counter, Settings & Yaz/Kış directly underneath Settings -->
+      <div class="hud-right">
+        <div class="hud-right-top">
+          <div class="panel snow-panel" aria-label="Biriken kar miktarı">
+            <span class="snow-badge-icon" id="snow-badge-icon" aria-hidden="true"></span>
+            <div class="snow-info">
+              <span class="snow-value"><strong id="snow-value">0</strong><small>/200</small></span>
+              <div class="snow-bar">
+                <div class="snow-bar-fill" id="snow-bar-fill"></div>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="icon-btn settings-btn" id="settings-btn" aria-label="Ayarlar">
+            <span id="settings-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+        <!-- Season Toggle Button placed directly under Settings -->
+        <button type="button" class="season-toggle" id="season-toggle" aria-label="Mevsim değiştir: Yaz / Kış">
+          <span class="season-icon" id="season-icon" aria-hidden="true"></span>
+          <span class="season-text" id="season-text">Yaz / Kış</span>
+          <span class="season-pill" id="season-pill">Kış</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Warning Banner -->
+    <div class="warning-toast" id="warning-toast" role="alert" aria-live="assertive">
+      <div class="warning-title" id="warning-title">Az kar</div>
+      <div class="warning-sub" id="warning-sub">Kar küremelisin</div>
+    </div>
+
+    <!-- Bird Combo Progress Bar (triggers fast Deer at 5/5, 15s decay timer!) -->
+    <div class="combo-panel" id="combo-panel" aria-live="polite" aria-label="Kuş vurma kombosu">
+      <div class="combo-head">
+        <span class="combo-title">Kuş Kombosu</span>
+        <strong class="combo-count" id="combo-count">0 / 5</strong>
+      </div>
+      <div class="combo-bar">
+        <div class="combo-bar-fill" id="combo-bar-fill"></div>
+      </div>
+      <div class="combo-timer-row">
+        <div class="combo-timer-bar">
+          <div class="combo-timer-fill" id="combo-timer-fill"></div>
+        </div>
+        <span class="combo-timer-text" id="combo-timer-text">15 sn</span>
+      </div>
+    </div>
+
+    <!-- Subtle Contextual Banner (e.g., distance warning for bird) -->
+    <div class="info-toast" id="info-toast" role="status" aria-live="polite"></div>
+
+    <!-- Level Up Celebration Banner -->
+    <div class="levelup-banner" id="levelup-banner" aria-live="polite">
+      <div class="levelup-card">
+        <div class="levelup-star" id="levelup-star" aria-hidden="true"></div>
+        <div class="levelup-title">Tebrikler!</div>
+        <div class="levelup-sub" id="levelup-sub">Level 2</div>
+      </div>
+    </div>
+
+    <!-- Snowman Ornament Sub-Bar (appears when ornaments tool is active or snowman is selected) -->
+    <div class="ornament-bar" id="ornament-bar" aria-label="Kardan adam süsleri">
+      <button type="button" class="ornament-btn" data-ornament="scarf" id="orn-scarf">
+        <span class="orn-icon" id="icon-orn-scarf" aria-hidden="true"></span>
+        <span>Atkı</span>
+      </button>
+      <button type="button" class="ornament-btn" data-ornament="carrot" id="orn-carrot">
+        <span class="orn-icon" id="icon-orn-carrot" aria-hidden="true"></span>
+        <span>Havuç</span>
+      </button>
+      <button type="button" class="ornament-btn" data-ornament="lights" id="orn-lights">
+        <span class="orn-icon" id="icon-orn-lights" aria-hidden="true"></span>
+        <span>Işıklar</span>
+      </button>
+    </div>
+
+    <!-- Collapsible Bottom Tool Dock -->
+    <nav class="tool-dock open" id="tool-dock" aria-label="Araç çubuğu">
+      <button type="button" class="dock-toggle" id="dock-toggle" aria-expanded="true" aria-controls="dock-tray" aria-label="Araç çubuğunu aç veya kapat">
+        <span class="dock-chevron" id="dock-chevron" aria-hidden="true"></span>
+        <span class="dock-toggle-label" id="dock-toggle-label">Araçlar</span>
+      </button>
+      <div class="dock-tray" id="dock-tray">
+        <button type="button" class="tool-btn active" data-tool="shovel" id="tool-shovel" aria-label="Kar küre">
+          <span class="tool-icon" id="icon-shovel" aria-hidden="true"></span>
+          <span class="tool-name">Kar küre</span>
+        </button>
+        <button type="button" class="tool-btn" data-tool="snowball" id="tool-snowball" aria-label="Kartopu">
+          <span class="tool-icon" id="icon-snowball" aria-hidden="true"></span>
+          <span class="tool-name">Kartopu</span>
+          <span class="tool-cost">-20</span>
+        </button>
+        <button type="button" class="tool-btn" data-tool="snowman" id="tool-snowman" aria-label="Kardan adam">
+          <span class="tool-icon" id="icon-snowman" aria-hidden="true"></span>
+          <span class="tool-name">Kardan adam</span>
+          <span class="tool-cost">50</span>
+        </button>
+        <button type="button" class="tool-btn" data-tool="decorate" id="tool-decorate" aria-label="Süsle">
+          <span class="tool-icon" id="icon-decorate" aria-hidden="true"></span>
+          <span class="tool-name">Süsle</span>
+        </button>
+        <button type="button" class="tool-btn" data-tool="clear-ground" id="tool-clear-ground" aria-label="Yer temizle">
+          <span class="tool-icon" id="icon-clear-ground" aria-hidden="true"></span>
+          <span class="tool-name">Yer temizle</span>
+          <span class="tool-lock" id="lock-clear-ground">30 lvl</span>
+        </button>
+        <button type="button" class="tool-btn" data-tool="clear-air" id="tool-clear-air" aria-label="Kar temizle">
+          <span class="tool-icon" id="icon-clear-air" aria-hidden="true"></span>
+          <span class="tool-name">Kar temizle</span>
+          <span class="tool-lock" id="lock-clear-air">50 lvl</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Settings Drawer / Modal -->
+    <div class="modal-backdrop" id="settings-backdrop" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+        <div class="modal-header">
+          <h2 id="settings-title">Ayarlar</h2>
+          <button type="button" class="modal-close" id="settings-close" aria-label="Kapat">×</button>
+        </div>
+        <div class="modal-body">
+          <!-- Account Section -->
+          <section class="settings-section">
+            <h3>Hesap</h3>
+            <div class="account-current">
+              <span>Aktif kullanıcı:</span>
+              <strong id="active-username">Misafir</strong>
+            </div>
+            <div class="account-form">
+              <input type="text" id="username-input" maxlength="20" placeholder="Kullanıcı adı girin..." autocomplete="off" />
+              <button type="button" class="btn-primary" id="account-switch-btn">Giriş / Aç</button>
+            </div>
+            <div class="account-list" id="account-list"></div>
+            <div class="new-game-wrap">
+              <button type="button" class="btn-danger" id="new-game-btn">Yeni oyun</button>
+              <div class="new-game-confirm" id="new-game-confirm">
+                <span>İlerleme sıfırlansın mı?</span>
+                <div class="confirm-actions">
+                  <button type="button" class="btn-danger-solid" id="new-game-yes">Evet</button>
+                  <button type="button" class="btn-ghost" id="new-game-no">Vazgeç</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Viewpoint / Perspective Section -->
+          <section class="settings-section">
+            <div class="section-head-row">
+              <h3>Bakış Açısı</h3>
+              <button type="button" class="btn-link" id="reset-camera-btn">Sıfırla</button>
+            </div>
+            <label class="slider-field">
+              <div class="slider-head">
+                <span>Dikey Eğim</span>
+                <span id="cam-pitch-val">50%</span>
+              </div>
+              <input type="range" id="cam-pitch" min="15" max="90" value="50" />
+            </label>
+            <label class="slider-field">
+              <div class="slider-head">
+                <span>Yatay Açı</span>
+                <span id="cam-yaw-val">0°</span>
+              </div>
+              <input type="range" id="cam-yaw" min="-30" max="30" value="0" />
+            </label>
+            <label class="slider-field">
+              <div class="slider-head">
+                <span>Yakınlaştırma</span>
+                <span id="cam-zoom-val">100%</span>
+              </div>
+              <input type="range" id="cam-zoom" min="78" max="135" value="100" />
+            </label>
+          </section>
+
+          <!-- Snow Settings (Locked until lvl 50 / 100) -->
+          <section class="settings-section">
+            <h3>Kar Ayarları</h3>
+            <label class="slider-field" id="snow-speed-field">
+              <div class="slider-head">
+                <span>Kar Hızı</span>
+                <span class="lock-label" id="snow-speed-val">50. levelde açılır</span>
+              </div>
+              <input type="range" id="snow-speed" min="30" max="240" value="100" disabled />
+            </label>
+            <label class="slider-field" id="snow-amount-field">
+              <div class="slider-head">
+                <span>Kar Miktarı</span>
+                <span class="lock-label" id="snow-amount-val">100. levelde açılır</span>
+              </div>
+              <input type="range" id="snow-amount" min="20" max="240" value="100" disabled />
+            </label>
+          </section>
+
+          <!-- Audio -->
+          <section class="settings-section">
+            <div class="toggle-row">
+              <span>Ses Efektleri</span>
+              <button type="button" class="switch-btn on" id="sound-toggle" aria-pressed="true">
+                <span class="switch-thumb"></span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Combo & Level Score Summary -->
+          <section class="settings-section guide-section">
+            <h3>Skor ve Kombo Bilgisi</h3>
+            <p class="guide-note">
+              Üst üste <strong>5 kuş</strong> vurulduğunda evin önünden hızla <strong>geyik</strong> geçer. Her kuş vuruşundan sonra <strong>15 saniye</strong> içinde yeni kuş vurulmazsa veya ıskalanırsa kombo sıfırlanır. Kombo aktifken kuşlar daha sık gelir.
+            </p>
+            <ul class="guide-list">
+              <li><span>Geyik vurmak</span><strong>+4</strong></li>
+              <li><span>Kuş yemek</span><strong>+3</strong></li>
+              <li><span>Kardan adam / Taş kule yapmak</span><strong>+2</strong></li>
+              <li><span>Kardan adam / Taş kule yıkmak</span><strong>+0,2</strong></li>
+              <li><span>Ağaçtan kar dökmek</span><strong>+0,02</strong></li>
+              <li><span>Kar küreme / Taş kazma</span><strong>+0,01</strong></li>
+              <li><span>3x Kazı (Yaz, 50 lvl)</span><strong>+0,03</strong></li>
+            </ul>
+            <div class="guide-locks">
+              <span><strong>30 lvl:</strong> Yer temizle (+2 kar)</span>
+              <span><strong>50 lvl:</strong> Kar temizle (+3 kar) · 3x Kazı · Kar hızı</span>
+              <span><strong>100 lvl:</strong> Kar miktarı</span>
+            </div>
+          </section>
+
+          <div class="modal-copyright">© 2027 Hakan Korkmaz</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/game.js"></script>
+</body>
+</html>
